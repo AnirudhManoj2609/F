@@ -1,0 +1,28 @@
+@startuml
+
+node "ATM Machine" {
+    artifact "ATM User Interface" as UI
+}
+
+node "ATM Server" {
+    artifact "ATM Transaction Server" as TransactionServer
+}
+
+cloud "Banking System Cloud" {
+    node "Banking System Server" {
+        artifact "Banking System Logic" as BankLogic
+    }
+
+    node "Database Server" {
+        artifact "ATM Database" as ATMDatabase
+    }
+}
+
+
+UI --> TransactionServer : Sends transaction requests
+TransactionServer --> BankLogic : For transaction validation
+TransactionServer --> ATMDatabase : Queries account information
+BankLogic --> ATMDatabase : Validates account details
+ATMDatabase --> TransactionServer : Sends account status
+
+@enduml

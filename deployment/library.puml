@@ -1,0 +1,30 @@
+@startuml 
+
+node "Library User Interface" {
+    artifact "Web/Mobile UI" as LibraryUI
+}
+
+node "Library Management Server" {
+    artifact "Library System Logic" as LibraryLogic
+}
+
+cloud "Database Cloud" {
+    node "Database Server" {
+        artifact "Library Database" as LibraryDatabase
+    }
+}
+
+node "Book Search System" {
+    artifact "Book Search Engine" as SearchEngine
+}
+
+node "Network" {
+    artifact "Communication Network" as LibraryNetwork
+}
+
+LibraryUI --> LibraryLogic : Requests book transactions
+LibraryUI --> SearchEngine : Searches for books
+LibraryLogic --> LibraryDatabase : Accesses book records
+SearchEngine --> LibraryDatabase : Queries available books
+LibraryDatabase --> LibraryLogic : Returns book info
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+
+node "Patient Interface" {
+    artifact "Web or Mobile UI" as PatientUI
+}
+
+node "Doctor Interface" {
+    artifact "Doctor's Dashboard" as DoctorUI
+}
+
+node "Admin Interface" {
+    artifact "Admin Dashboard" as AdminUI
+}
+
+node "Web Server" {
+    artifact "Hospital Web Application" as WebApp
+}
+
+cloud "Hospital Data Cloud" {
+    node "Application Server" {
+        artifact "Business Logic" as AppLogic
+    }
+
+    node "Database Server" {
+        artifact "Hospital Database" as HospitalDatabase
+    }
+
+    node "Report Generator" {
+        artifact "Report Generator System" as ReportGen
+    }
+}
+
+node "Network" {
+    artifact "Communication Network" as HospitalNetwork
+}
+
+PatientUI --> WebApp : Sends appointment requests
+DoctorUI --> WebApp : Views patient records
+AdminUI --> WebApp : Manages staff and appointments
+WebApp --> AppLogic : For processing data
+AppLogic --> HospitalDatabase : Stores patient data
+AppLogic --> ReportGen : Requests reports
+HospitalDatabase --> AppLogic : Returns patient data
+
+@enduml
