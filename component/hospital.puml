@@ -1,0 +1,51 @@
+@startuml
+title Hospital Management System Component Diagram
+
+' Force left-to-right layout
+left to right direction
+
+' User Interface Layer
+node "User Interface" {
+    [Patient Portal] 
+    [Reception Kiosk] 
+}
+
+' Cloud encapsulating Business Logic and Service Layer
+cloud "Hospital Core Services" {
+    package "Business Logic" {
+        [Patient Registration]
+        [Appointment Scheduler]
+        [Medical Records Manager]  
+        [Billing & Payment] 
+    }
+
+    package "Service Layer" {
+        [Insurance Processing] 
+    }
+}
+
+' Data Access Layer inside another cloud
+cloud "Hospital Data Storage" {
+    database "Data Access" {
+        [Patient Database]
+        [Appointment Database]
+        [Medical Records Database]
+        [Billing Database] 
+    }
+
+    [Hospital Details]
+    [Registered Patients]
+}
+
+' Relationships between components
+[Patient Portal] --> [Patient Registration] : Registers Patients
+[Patient Portal] --> [Appointment Scheduler] : Schedules Appointments
+[Reception Kiosk] --> [Patient Registration]
+[Patient Registration] --> [Patient Database]
+[Appointment Scheduler] --> [Appointment Database]
+[Medical Records Manager] --> [Medical Records Database]
+[Billing & Payment] --> [Billing Database]
+[Billing & Payment] --> [Insurance Processing] : Sends Claims
+[Patient Database] --> [Registered Patients] : Update & Store
+[Hospital Details] --> [Patient Portal] : Info Access
+@enduml

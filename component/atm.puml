@@ -1,0 +1,51 @@
+@startuml 
+
+title ATM Management System Component Diagram
+
+' UI Components
+package "User Interface" {
+    [Card Reader] 
+    [Display Screen]
+    [Keypad]
+    [Cash Dispenser] 
+}
+
+' Business Logic
+package "Business Logic" {
+    [Transaction Processor] 
+    [Authentication Service] 
+}
+
+' Data Layer
+database "Data Access" {
+    [Account Database] 
+    [Transaction Log] 
+}
+
+cloud {
+    [User Details]
+}
+
+' Security Layer
+[Encryption Module]
+
+' Network Communication
+[Bank Server Connection]
+
+' Interfaces
+interface ITransaction
+interface IAuthentication
+
+' Relationships
+[Card Reader] --> [Authentication Service] : Reads Card Info
+[Keypad] --> [Authentication Service] : Accepts PIN
+[Authentication Service] ..|> IAuthentication
+[Transaction Processor] ..|> ITransaction
+[Transaction Processor] --> [Account Database] : Verifies & Updates Balance
+[Transaction Processor] --> [Transaction Log] : Logs Transaction
+[Transaction Processor] --> [Bank Server Connection] : Remote Validation
+[Encryption Module] --> [Transaction Processor] : Secures Data
+[Cash Dispenser] --> [Transaction Processor] : Dispenses Cash
+[Display Screen] --> [Transaction Processor] : Shows Status
+[Account Database] --> [User Details] : Store image and big files
+@enduml

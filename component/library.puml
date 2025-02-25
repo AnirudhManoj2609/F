@@ -1,0 +1,35 @@
+@startuml 
+title Library Management System Component Diagram
+
+' User Interface Layer
+node "User Interface" {
+    [Library Portal] 
+    [Self-Service] 
+}
+
+' Business Logic Layer
+package "Business Logic" {
+    [Catalog Manager] 
+    [Membership Manager] 
+    [Fine Calculation Service] 
+    [Loan & Reservation Manager] 
+}
+
+' Data Access Layer
+database "Data Access" {
+    [Book Database] 
+    [Member Database]
+    [Loan Database] 
+}
+
+' Relationships between components
+[Library Portal] --> [Catalog Manager] : Browse Books
+[Library Portal] --> [Membership Manager] : Manage Membership
+[Library Portal] --> [Loan & Reservation Manager] : Loan/Reservation Requests
+[Self-Service] --> [Loan & Reservation Manager] : Check Out / Return
+[Loan & Reservation Manager] --> [Book Database] : Update Availability
+[Loan & Reservation Manager] --> [Loan Database] : Record Loans
+[Membership Manager] --> [Member Database]
+[Fine Calculation Service] --> [Loan Database] : Calculate Fines
+
+@enduml
