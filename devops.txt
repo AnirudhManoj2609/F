@@ -1,0 +1,4 @@
+Development
+	1)Plan: Developer is deciding what to build and how to build it.
+	2)Coding: Developer would develop the source code.
+	
